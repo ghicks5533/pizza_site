@@ -36,7 +36,7 @@ db.serialize(() => {
   );
 
   db.run(
-    "INSERT INTO customers (name, username, email, password) VALUES ('Red Hawk', 'rhawk', 'test@miamioh.edu', '$2b$10$qtcZLq9ouJrwPn8jGSmcku1JKo2bWr9BGKH6LE37mll2ehdfIdFcS')"
+    "INSERT INTO customers (name, username, email, password) VALUES ('RedHawk', 'swoop', 'swoop@miamioh.edu', '$2b$10$2MHNHwGwFyCbSj.uVexX9.g65Z56HlYJttgyn.AzXBz/fO5pPOXba')"
   );
   db.run(
     "INSERT INTO products (name, description, category, image) VALUES ('Build Your Own!', 'Build your own pizza!', 'BYO', 'images/cheese.jpg')"
