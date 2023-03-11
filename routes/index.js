@@ -1,14 +1,17 @@
 const express = require('express');
 
-// const sqlite3 = require('sqlite3').verbose();
-
-// const db = new sqlite3.Database('./pizza.db', (err) => {
-//   if (err) {
-//     console.error(err.message);
-//   }
-// });
-
 const router = express.Router();
+
+// UnComment this code when ready to connect to the Database
+// const sqlite3 = require('sqlite3').verbose();
+// const sqlite = require('sqlite');
+
+// async function openDB() {
+//   return sqlite.open({
+//     filename: './pizza.db',
+//     driver: sqlite3.Database,
+//   });
+// }
 
 /* GET home page. */
 router.get('/', (req, res) => {
