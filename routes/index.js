@@ -18,4 +18,8 @@ router.get('/', (req, res) => {
   res.render('index', { title: 'Pizza Fresh' });
 });
 
+router.get('/register', (req, res) => {
+  res.render('register');
+});
+
 module.exports = router;
