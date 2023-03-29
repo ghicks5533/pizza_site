@@ -4,5 +4,22 @@ body {
 }
 
 a {
-  color: #00b7ff;
+  color: black;
+}
+
+#head {
+  background-image: url('/images/pizza.jpg');
+  color: white;
+}
+
+#contact {
+  background-color: rgb(226, 224, 224);
+}
+
+#deals {
+  background-color: rgb(204, 141, 115);
+}
+
+#about {
+  background-image: url('/images/fresh2.jpg');
 }
