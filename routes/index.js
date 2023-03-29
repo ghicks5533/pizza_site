@@ -15,7 +15,7 @@ const router = express.Router();
 
 /* GET home page. */
 router.get('/', (req, res) => {
-  res.render('index', { title: 'Pizza Place' });
+  res.render('index', { title: 'Pizza Fresh' });
 });
 
 module.exports = router;
