@@ -37,12 +37,14 @@ router.post('/register', async (req, res) => {
 
   if (existingUser) {
     await db.close();
-    return res.status(400).send('Username or email already exists');
+    return res.render('register', {
+      error: 'Username or email already exists.',
+    });
   }
 
   if (password !== confirmPassword) {
     await db.close();
-    return res.status(400).send('Passwords do not match');
+    return res.render('register', { error: 'Passwords do not match.' });
   }
 
   const query =

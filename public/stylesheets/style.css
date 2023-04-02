@@ -1,14 +1,26 @@
-* {
-  font-family: 'Times New Roman', Times, serif;
-}
-
 a {
-  color: black;
+  color: rgb(174, 190, 180) !important;
 }
 
-#head {
-  background-image: url('/images/pizza.jpg');
-  color: white;
+#index,
+#login,
+#register,
+.navbar,
+#footer {
+  font-family: Georgia;
+  color: rgb(32, 65, 45);
+}
+
+.navbar {
+  background-color: rgb(32, 65, 45);
+}
+
+.jumbotron {
+  background-image: url('/images/pizza.jpeg');
+  background-size: cover;
+  min-height: 800px;
+  font-family: fantasy;
+  color: rgb(32, 65, 45);
 }
 
 #contact {
@@ -16,9 +28,13 @@ a {
 }
 
 #deals {
-  background-color: rgb(224, 203, 194);
+  background-color: rgb(174, 190, 180);
 }
 
 #about {
   background-image: url('/images/fresh2.jpg');
+}
+
+#footer {
+  padding: 30px;
 }
