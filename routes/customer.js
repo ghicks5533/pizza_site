@@ -13,17 +13,8 @@ async function openDB() {
   });
 }
 
-router.get('/register', async (req, res) => {
-  const db = await openDB();
-  const data = await db.all(
-    'SELECT name, username, email, password FROM customers'
-  );
-  await db.close();
-  res.render('register', { data });
-});
-
-router.get('/login', (req, res) => {
-  res.render('login');
+router.get('/register', (req, res) => {
+  res.render('register');
 });
 
 router.post('/register', async (req, res) => {
@@ -53,6 +44,39 @@ router.post('/register', async (req, res) => {
   await db.close();
 
   return res.redirect('/customer/login');
+});
+
+router.get('/login', (req, res) => {
+  res.render('login');
+});
+
+router.post('/login', async (req, res) => {
+  const db = await openDB();
+
+  const selectQuery = 'SELECT * FROM customers WHERE username = $1';
+  const data = await db.all(selectQuery, [req.body.username]);
+
+  if (data.length === 1) {
+    const auth = await (req.body.password === data[0].password);
+
+    if (auth) {
+      req.session.user = {
+        id: data[0].id,
+        name: data[0].name,
+        username: data[0].username,
+        email: data[0].email,
+      };
+      req.session.save(() => res.redirect('/'));
+    } else {
+      res.render('login', { error: 'Incorrect username/password' });
+    }
+  } else {
+    res.render('login', { error: 'Incorrect username/password' });
+  }
+});
+
+router.get('/logout', (req, res) => {
+  req.session.destroy(() => res.redirect('/'));
 });
 
 module.exports = router;

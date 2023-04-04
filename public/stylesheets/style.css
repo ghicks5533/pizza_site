@@ -1,5 +1,5 @@
 a {
-  color: rgb(174, 190, 180) !important;
+  color: rgb(149, 165, 155) !important;
 }
 
 #index,
@@ -7,32 +7,28 @@ a {
 #register,
 .navbar,
 #footer {
-  font-family: Georgia;
+  font-family: 'Times New Roman', Times, serif;
   color: rgb(32, 65, 45);
 }
 
 .navbar {
-  background-color: rgb(32, 65, 45);
+  background-color: rgba(32, 65, 45, 0.858);
+  font-variant: small-caps;
 }
 
 .jumbotron {
   background-image: url('/images/pizza.jpeg');
   background-size: cover;
-  min-height: 800px;
+  min-height: 750px;
   font-family: fantasy;
   color: rgb(32, 65, 45);
 }
 
-#contact {
-  background-color: rgb(226, 224, 224);
-}
-
-#deals {
-  background-color: rgb(174, 190, 180);
-}
-
-#about {
-  background-image: url('/images/fresh2.jpg');
+#index {
+  background-color: rgb(237, 236, 236);
+  font: 18px / 2 'Times New Roman';
+  text-align: center;
+  padding: 60px;
 }
 
 #footer {
