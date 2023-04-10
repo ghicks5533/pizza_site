@@ -6,6 +6,8 @@ const router = express.Router();
 const sqlite3 = require('sqlite3').verbose();
 const sqlite = require('sqlite');
 
+const customerController = require('../controllers/customerController');
+
 async function openDB() {
   return sqlite.open({
     filename: './pizza.db',
@@ -78,5 +80,11 @@ router.post('/login', async (req, res) => {
 router.get('/logout', (req, res) => {
   req.session.destroy(() => res.redirect('/'));
 });
+
+router.get(
+  '/products',
+  customerController.ensureAuthenticated,
+  customerController.getProducts
+);
 
 module.exports = router;
