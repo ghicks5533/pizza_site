@@ -6,7 +6,8 @@ a {
 #login,
 #register,
 .navbar,
-#footer {
+#footer,
+#products {
   font-family: 'Times New Roman', Times, serif;
   color: rgb(32, 65, 45);
 }
@@ -21,6 +22,12 @@ a {
   background-size: cover;
   min-height: 750px;
   font-family: fantasy;
+  color: rgb(32, 65, 45);
+}
+
+#title {
+  font-family: fantasy;
+  text-align: center;
   color: rgb(32, 65, 45);
 }
 

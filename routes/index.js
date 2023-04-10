@@ -1,6 +1,7 @@
 const express = require('express');
 
 const router = express.Router();
+const prodRouter = require('./prod');
 
 /* GET home page. */
 router.get('/', (req, res) => {
@@ -11,8 +12,6 @@ router.get('/', (req, res) => {
   }
 });
 
-router.get('/order', (req, res) => {
-  res.render('order', { user: req.session.user });
-});
+router.use('/products', prodRouter);
 
 module.exports = router;
