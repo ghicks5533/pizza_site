@@ -66,6 +66,9 @@ router.post('/login', async (req, res) => {
         username: data[0].username,
         email: data[0].email,
       };
+      req.session.cart = [];
+      req.session.cartCount = 0;
+      req.session.nextCartId = 1;
       req.session.save(() => res.redirect('/'));
     } else {
       res.render('login', { error: 'Incorrect username/password' });

@@ -25,6 +25,12 @@ a {
   color: rgb(32, 65, 45);
 }
 
+.title {
+  font-family: fantasy;
+  color: rgb(32, 65, 45);
+  padding-top: 10px;
+}
+
 #title {
   font-family: fantasy;
   text-align: center;
