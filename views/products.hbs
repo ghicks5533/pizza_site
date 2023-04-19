@@ -10,14 +10,9 @@
                <li class="nav-item"><a class="nav-link" href=""><i class="bi bi-cart"></i> Order</a></li>
           </ul>
           <ul class="navbar-nav ms-auto">
-               <li class="nav-item">
-                <a href="" class="position-relative">
-                  <i class="bi bi-cart-fill"></i>
-                  <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                    <span id="cart-count"></span>
-                  </span>
-                </a>
-               </li>
+               <li class="nav-item"><a class="nav-link" href="/"><i class="bi bi-cart">
+               <span id="cart-count"></span>
+               </i></a></li>
                <li class="nav-item"><span class="nav-link">Welcome, {{user.name}}</span></li>
                <li class="nav-item"><a class="nav-link" href="/customer/logout"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
           </ul>
@@ -86,4 +81,19 @@
        </div>
    </div>
 </footer>
-<script src="/javascripts/cart.js"> </script>
+<script>
+  async function addItem(id) {
+  // Make a web service call to add item to cart using Axios
+  const result = await axios.post('/api/cart', {
+    product_id: id,
+    quantity: 1,
+  });
+
+  const cartCountElement = document.querySelector('#cart-count');
+  cartCountElement.textContent = result.data.cartCount;
+}
+
+const result = axios.get('/api/cart');
+const cartCountElement = document.querySelector('#cart-count');
+cartCountElement.textContent = result.data.cartCount;
+</script> 

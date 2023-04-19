@@ -4,14 +4,8 @@ const router = express.Router();
 
 // UnComment this code when ready to connect to the Database
 const sqlite3 = require('sqlite3').verbose();
-const sqlite = require('sqlite');
 
-async function openDB() {
-  return sqlite.open({
-    filename: './pizza.db',
-    driver: sqlite3.Database,
-  });
-}
+const db = new sqlite3.Database('./pizza.db');
 
 /* GET home page. */
 router.get('/', (req, res) => {
@@ -23,8 +17,6 @@ router.get('/', (req, res) => {
 });
 
 router.get('/products', async (req, res) => {
-  const db = await openDB();
-
   if (!req.session.user) {
     res.render('login');
   } else {
@@ -43,7 +35,6 @@ router.get('/products', async (req, res) => {
 });
 
 router.post('/api/cart', async (req, res) => {
-  const db = await openDB();
   const { productId, quantity } = req.body;
   const product = await db.get(
     'SELECT * FROM products WHERE id = ?',
