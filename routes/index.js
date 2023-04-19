@@ -34,12 +34,18 @@ router.get('/products', async (req, res) => {
   }
 });
 
+// eslint-disable-next-line consistent-return
 router.post('/api/cart', async (req, res) => {
   const { productId, quantity } = req.body;
   const product = await db.get(
     'SELECT * FROM products WHERE id = ?',
     productId
   );
+
+  if (!product) {
+    return res.status(404).json({ error: 'Product not found' });
+  }
+
   const item = {
     cart_id: req.session.nextCartId,
     product_id: productId,
@@ -49,7 +55,9 @@ router.post('/api/cart', async (req, res) => {
   req.session.cart.push(item);
   req.session.cartCount += quantity;
   req.session.nextCartId += 1;
-  res.json({ cartCount: req.session.cartCount, cart: req.session.cart });
+  return res
+    .status(201)
+    .json({ cartCount: req.session.cartCount, cart: req.session.cart });
 });
 
 module.exports = router;

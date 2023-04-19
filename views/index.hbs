@@ -83,3 +83,23 @@
         </div>
     </div>
 </footer>
+<script>
+  async function addItem(id) {
+    const result = await axios.post('/api/cart', {
+      product_id: id,
+      quantity: 1,
+    });
+
+    const cartCountElement = document.querySelector('#cart-count');
+    cartCountElement.textContent = result.data.cartCount;
+    localStorage.setItem('cartCount', result.data.cartCount);
+  }
+
+  function updateCartCount() {
+    const cartCountElement = document.querySelector('#cart-count');
+    const cartCount = localStorage.getItem('cartCount');
+    cartCountElement.textContent = cartCount || '0';
+  }
+
+  updateCartCount();
+</script>
