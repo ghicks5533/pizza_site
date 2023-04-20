@@ -15,9 +15,9 @@
            </ul>
            <ul class="navbar-nav ms-auto">
                {{#if user}}
-               <li class="nav-item"><a class="nav-link" href="/"><i class="bi bi-cart">
-               <span id="cart-count"></span>
-               </i></a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href=""><i class="bi bi-cart"><span id="cart-count"></span></i></a>
+                    </li>
                    <li class="nav-item"><span class="nav-link">Welcome, {{user.name}}</span></li>
                    <li class="nav-item"><a class="nav-link" href="/customer/logout"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
                {{else}}
@@ -83,3 +83,25 @@
         </div>
     </div>
 </footer>
+
+<script>
+ async function addItem(id) {
+   const result = await axios.post('/api/cart', {
+     product_id: id,
+     quantity: 1,
+   });
+
+   const cartCountElement = document.querySelector('#cart-count');
+   cartCountElement.textContent = result.data.cartCount;
+   localStorage.setItem('cartCount', result.data.cartCount);
+ }
+
+ function updateCartCount() {
+   const cartCountElement = document.querySelector('#cart-count');
+   const cartCount = localStorage.getItem('cartCount');
+   cartCountElement.textContent = cartCount || '0';
+ }
+
+ updateCartCount()
+</script>
+
