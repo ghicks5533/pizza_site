@@ -8,6 +8,7 @@ const FileStore = require('session-file-store')(session);
 
 const indexRouter = require('./routes/index');
 const customerRouter = require('./routes/customer');
+const cartRouter = require('./routes/cart');
 
 const app = express();
 
@@ -31,6 +32,7 @@ app.use(
 
 app.use('/', indexRouter);
 app.use('/customer', customerRouter);
+app.use('/', cartRouter);
 
 // catch 404 and forward to error handler
 app.use((req, res, next) => {
