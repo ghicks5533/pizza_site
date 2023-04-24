@@ -2,9 +2,9 @@ const express = require('express');
 
 const router = express.Router();
 
-router.get('/cart', (req, res) => {
+router.get('/', (req, res) => {
   res.render('cart', {
-    title: 'Cart Summary',
+    user: req.session.user,
     cart: req.session.cart,
     cartCount: req.session.cartCount,
   });

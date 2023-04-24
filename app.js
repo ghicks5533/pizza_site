@@ -32,7 +32,7 @@ app.use(
 
 app.use('/', indexRouter);
 app.use('/customer', customerRouter);
-app.use('/', cartRouter);
+app.use('/cart', cartRouter);
 
 // catch 404 and forward to error handler
 app.use((req, res, next) => {

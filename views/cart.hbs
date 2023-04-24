@@ -16,7 +16,7 @@
            <ul class="navbar-nav ms-auto">
                {{#if user}}
                     <li class="nav-item">
-                        <a class="nav-link" href="/cart"><i class="bi bi-cart"><span id="cart-count"></span></i></a>
+                        <a class="nav-link" href="/cart"><i class="bi bi-cart"><span id="cart-count">{{cartCount}}</span></i></a>
                     </li>
                    <li class="nav-item"><span class="nav-link">Welcome, {{user.name}}</span></li>
                    <li class="nav-item"><a class="nav-link" href="/customer/logout"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
@@ -29,24 +29,37 @@
    </div>
 </nav>
 
-<div class="container">
+<div class="container" id="cart">
   <h1>Cart Summary</h1>
-  <table class="table">
+  <table class="table table-striped">
     <thead>
       <tr>
         <th scope="col">Product Name</th>
+        <th></th>
         <th scope="col">Quantity</th>
+        <th></th>
+        <th></th>
       </tr>
     </thead>
     <tbody>
       {{#each cart}}
         <tr>
-          <td>{{this.name}}</td> 
+          <td>{{this.name}}
+            <div>
+                {{#each this.customizations}}
+                    <li>{{this.name}} </li>
+                {{/each}}
+            </div>
+          </td> 
           <td>{{this.quantity}}</td> 
+          <td><button class="btn btn-dark" type="button">Update</button></td>
+          <td><button class="btn btn-dark" type="button">Delete</button></td>
         </tr>
       {{/each}}
     </tbody>
   </table>
+  <button class="btn btn-dark" type="button">Empty Cart</button>
+  <button class="btn btn-dark" type="button">Submit</button>
 </div>
 
 <footer>
@@ -84,3 +97,5 @@
         </div>
     </div>
 </footer>
+
+<script src="/javascripts/cart.js"></script>
