@@ -42,21 +42,21 @@
       </tr>
     </thead>
     <tbody>
-      {{#each cart}}
-        <tr>
-          <td>{{this.name}}
-            <div>
-                {{#each this.customizations}}
-                    <li>{{this.name}} </li>
-                {{/each}}
-            </div>
-          </td> 
-          <td>{{this.quantity}}</td> 
-          <td><button class="btn btn-dark" type="button">Update</button></td>
-          <td><button class="btn btn-dark" type="button">Delete</button></td>
-        </tr>
-      {{/each}}
-    </tbody>
+  {{#each cart}}
+    <tr>
+      <td>{{this.name}}
+        <div>
+            {{#each this.customizations}}
+                <li>{{this.name}} </li>
+            {{/each}}
+        </div>
+      </td> 
+      <td>{{this.quantity}}</td> 
+      <td><button class="btn btn-dark increase-quantity" type="button" data-id="{{this.id}}" data-quantity="{{this.quantity}}">Increase</button></td>
+      <td><button class="btn btn-dark" type="button">Delete</button></td>
+    </tr>
+  {{/each}}
+</tbody>
   </table>
   <button class="btn btn-dark" type="button">Empty Cart</button>
   <button class="btn btn-dark" type="button">Submit</button>
@@ -98,4 +98,5 @@
     </div>
 </footer>
 
+<script src="https://unpkg.com/axios/dist/axios.min.js"></script>
 <script src="/javascripts/cart.js"></script>
