@@ -42,21 +42,27 @@
       </tr>
     </thead>
     <tbody>
-  {{#each cart}}
-    <tr>
-      <td>{{this.name}}
-        <div>
-            {{#each this.customizations}}
-                <li>{{this.name}} </li>
-            {{/each}}
-        </div>
-      </td> 
-      <td>{{this.quantity}}</td> 
-      <td><button class="btn btn-dark increase-quantity" type="button" data-id="{{this.id}}" data-quantity="{{this.quantity}}">Increase</button></td>
-      <td><button class="btn btn-dark" type="button">Delete</button></td>
-    </tr>
-  {{/each}}
-</tbody>
+      {{#each cart}}
+        <tr>
+          <td>{{this.name}}
+            <div>
+                {{#each this.customizations}}
+                    <li>{{this.name}} </li>
+                {{/each}}
+            </div>
+          </td> 
+          <td>{{this.quantity}}</td> 
+<td>
+  <div class="cart-item">
+    <div class="cart-item-details">
+      <button class="increase-quantity-btn" id="{{this.product.id}}">+</button>
+    </div>
+  </div> 
+</td>
+        <td><button class="btn btn-dark" type="button">Delete</button></td>
+        </tr>
+      {{/each}}
+    </tbody>
   </table>
   <button class="btn btn-dark" type="button">Empty Cart</button>
   <button class="btn btn-dark" type="button">Submit</button>
@@ -99,4 +105,24 @@
 </footer>
 
 <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+<script>
+// Add event listener to the increase quantity buttons
+document.querySelectorAll('.increase-quantity-btn').forEach(btn => {
+  btn.addEventListener('click', async (event) => {
+    const { productId } = event.target.dataset;
+
+    try {
+      // Send a PUT request to update the quantity of the corresponding cart item
+      const response = await axios.put(`/api/cart/items/${productId}`, { quantity: 1 });
+
+      // Update the quantity in the DOM
+      const cartItem = document.querySelector(`.cart-item[data-product-id="${productId}"]`);
+      cartItem.querySelector('.cart-item-quantity').innerText = response.data.quantity;
+    } catch (error) {
+      console.error(error);
+    }
+  });
+});
+</script>
+
 <script src="/javascripts/cart.js"></script>
