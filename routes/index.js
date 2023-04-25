@@ -105,4 +105,26 @@ router.post('/api/cart', async (req, res) => {
   }
 });
 
+router.put('/api/cart/:cartId', async (req, res) => {
+  try {
+    const { cartId } = req.params;
+    const id = parseInt(cartId, 10);
+    const { quantity } = req.body;
+
+    const cartItem = req.session.cart.find((item) => item.cart_id === id);
+
+    if (!cartItem) {
+      return res.status(404).json({ error: 'Item not found in cart' });
+    }
+
+    req.session.cartCount += quantity - cartItem.quantity;
+    cartItem.quantity = quantity;
+    req.session.save();
+
+    return res.status(200).json({ cartCount: req.session.cartCount });
+  } catch (err) {
+    return console.error(err.message);
+  }
+});
+
 module.exports = router;

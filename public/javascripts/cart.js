@@ -1,5 +1,6 @@
+/* eslint-disable no-unused-vars */
 /* eslint-disable radix */
-// eslint-disable-next-line no-unused-vars
+
 async function addItem(id) {
   const checkedBoxes = document.querySelectorAll(
     'input[type="checkbox"]:checked'
@@ -8,7 +9,7 @@ async function addItem(id) {
 
   if (id === '2') {
     for (let i = 0; i < checkedBoxes.length; i++) {
-      custom[i] = ''; // initialize the element in the array to an empty string
+      custom[i] = '';
       custom[i] += checkedBoxes[i].value;
     }
   }
@@ -31,3 +32,19 @@ async function addItem(id) {
   const cartCountElement = document.querySelector('#cart-count');
   cartCountElement.textContent = result.data.cartCount;
 }
+
+async function updateCart(cartId) {
+  const quantity = parseInt(document.getElementById(`count-${cartId}`).value);
+  // eslint-disable-next-line no-undef
+  const result = await axios.put(`/api/cart/${cartId}`, { quantity });
+  console.log(result);
+  const cartCountElement = document.querySelector('#cart-count');
+  cartCountElement.textContent = result.data.cartCount;
+}
+
+document.querySelectorAll('input[id^="count-"]').forEach((input) => {
+  input.addEventListener('change', () => {
+    const cartId = input.getAttribute('data-cart-id');
+    updateCart(cartId);
+  });
+});
