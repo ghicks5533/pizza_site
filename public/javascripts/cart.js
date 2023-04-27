@@ -14,8 +14,6 @@ async function addItem(id) {
     }
   }
 
-  console.log(custom);
-
   // eslint-disable-next-line no-undef
   const result = await axios.post('/api/cart', {
     product_id: parseInt(id),
@@ -33,11 +31,10 @@ async function addItem(id) {
   cartCountElement.textContent = result.data.cartCount;
 }
 
-async function updateCart(cartId) {
-  const quantity = parseInt(document.getElementById(`count-${cartId}`).value);
+async function updateCart(id) {
+  const quantity = parseInt(document.getElementById(`count-${id}`).value);
   // eslint-disable-next-line no-undef
-  const result = await axios.put(`/api/cart/${cartId}`, { quantity });
-  console.log(result);
+  const result = await axios.put(`/api/cart/${id}`, { quantity });
   const cartCountElement = document.querySelector('#cart-count');
   cartCountElement.textContent = result.data.cartCount;
 }
@@ -48,3 +45,16 @@ document.querySelectorAll('input[id^="count-"]').forEach((input) => {
     updateCart(cartId);
   });
 });
+
+async function deleteItem(id) {
+  // eslint-disable-next-line no-undef
+  const result = await axios.delete(`/api/cart/${id}`);
+  const cartCountElement = document.querySelector('#cart-count');
+  cartCountElement.textContent = result.data.cartCount;
+
+  const row = document.querySelector(`tr[cart-id="${id}"]`);
+  console.log(id, row);
+  if (row) {
+    row.remove();
+  }
+}

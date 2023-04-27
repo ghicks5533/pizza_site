@@ -105,13 +105,13 @@ router.post('/api/cart', async (req, res) => {
   }
 });
 
-router.put('/api/cart/:cartId', async (req, res) => {
+router.put('/api/cart/:id', async (req, res) => {
   try {
-    const { cartId } = req.params;
-    const id = parseInt(cartId, 10);
+    const { id } = req.params;
+    const cartId = parseInt(id, 10);
     const { quantity } = req.body;
 
-    const cartItem = req.session.cart.find((item) => item.cart_id === id);
+    const cartItem = req.session.cart.find((item) => item.cart_id === cartId);
 
     if (!cartItem) {
       return res.status(404).json({ error: 'Item not found in cart' });
@@ -125,6 +125,27 @@ router.put('/api/cart/:cartId', async (req, res) => {
   } catch (err) {
     return console.error(err.message);
   }
+});
+
+router.delete('/api/cart/:id', async (req, res) => {
+  const itemId = parseInt(req.params.id, 10);
+  const current = req.session.cartCount;
+
+  const itemIndex = req.session.cart.findIndex(
+    (item) => item.cart_id === itemId
+  );
+
+  if (itemIndex === -1) {
+    return res.status(404).json({ error: 'Item not found in cart' });
+  }
+
+  const cartItem = req.session.cart[itemIndex];
+  req.session.cartCount = current - cartItem.quantity;
+  req.session.cart.splice(itemIndex, 1);
+
+  console.log(req.session.cart);
+
+  return res.status(200).json({ cartCount: req.session.cartCount });
 });
 
 module.exports = router;

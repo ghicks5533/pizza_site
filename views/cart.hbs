@@ -42,7 +42,7 @@
     </thead>
     <tbody>
       {{#each cart}}
-        <tr>
+        <tr cart-id="{{this.cart_id}}">
           <td>{{this.name}}
             <div>
                 {{#each this.customizations}}
@@ -52,7 +52,7 @@
           </td> 
           <td><input id="count-{{this.cart_id}}" data-item-id="{{this.cart_id}}" value="{{this.quantity}}"></input></td> 
           <td><button class="btn btn-dark" type="button" onclick="updateCart('{{this.cart_id}}')">Update</button></td>
-          <td><button class="btn btn-dark" type="button">Delete</button></td>
+          <td><button class="btn btn-dark" type="button" onclick="deleteItem('{{this.cart_id}}')">Delete</button></td>
         </tr>
       {{/each}}
     </tbody>
