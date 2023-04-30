@@ -58,3 +58,13 @@ async function deleteItem(id) {
     row.remove();
   }
 }
+
+async function deleteCart() {
+  // eslint-disable-next-line no-undef
+  const result = await axios.delete(`/api/cart/`);
+  const cartCountElement = document.querySelector('#cart-count');
+  cartCountElement.textContent = result.data.cartCount;
+
+  const tbody = document.querySelector('tbody');
+  tbody.innerHTML = '';
+}

@@ -148,4 +148,10 @@ router.delete('/api/cart/:id', async (req, res) => {
   return res.status(200).json({ cartCount: req.session.cartCount });
 });
 
+router.delete('/api/cart/', async (req, res) => {
+  req.session.cart = [];
+  req.session.cartCount = 0;
+  return res.status(200).json({ cartCount: req.session.cartCount });
+});
+
 module.exports = router;
