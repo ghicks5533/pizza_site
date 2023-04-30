@@ -68,3 +68,13 @@ async function deleteCart() {
   const tbody = document.querySelector('tbody');
   tbody.innerHTML = '';
 }
+
+async function submitCart() {
+  // eslint-disable-next-line no-undef
+  const result = await axios.post(`/cart/submit`);
+  const cartCountElement = document.querySelector('#cart-count');
+  cartCountElement.textContent = result.data.cartCount;
+
+  const tbody = document.querySelector('tbody');
+  tbody.innerHTML = '';
+}
